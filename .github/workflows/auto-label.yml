@@ -1,0 +1,44 @@
+name: Auto Label
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const target = context.payload.pull_request ?? context.payload.issue;
+            const typeLabels = [
+              { pattern: /^\[feat\]/i, label: '✨ Feat' },
+              { pattern: /^\[fix\]/i, label: '🐞 Fix' },
+              { pattern: /^\[refactor\]/i, label: '🔨 Refactor' },
+              { pattern: /^\[docs\]/i, label: '📃 Docs' },
+              { pattern: /^\[deploy\]/i, label: '🚀 Deploy' },
+            ];
+            const authorLabels = { joyrii: '🐇 예슬' };
+
+            const labels = typeLabels
+              .filter(({ pattern }) => pattern.test(target.title.trim()))
+              .map(({ label }) => label);
+            if (authorLabels[target.user.login]) {
+              labels.push(authorLabels[target.user.login]);
+            }
+            if (labels.length === 0) return;
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: target.number,
+              labels,
+            });
