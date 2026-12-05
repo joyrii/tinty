@@ -5,9 +5,9 @@ import { SvgProps } from 'react-native-svg';
 import {
   ButtonSize,
   ButtonVariant,
-  getSizeStyle,
+  getSizeStyles,
   getTextColor,
-  getVariantStyle,
+  getVariantStyles,
   sizes,
   styles,
 } from '@/shared/components/button/button.styles';
@@ -45,8 +45,8 @@ export const Button = ({
       accessibilityState={{ disabled }}
       style={({ pressed }) => [
         styles.base,
-        getSizeStyle(size, !!Icon),
-        getVariantStyle(variant, point, pressed, disabled),
+        getSizeStyles(size, !!Icon),
+        getVariantStyles(variant, point, pressed, disabled),
         style,
       ]}
     >

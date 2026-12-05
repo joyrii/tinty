@@ -69,7 +69,7 @@ export const styles = StyleSheet.create({
   },
 });
 
-export const getSizeStyle = (size: ButtonSize, hasIcon: boolean) => {
+export const getSizeStyles = (size: ButtonSize, hasIcon: boolean) => {
   const s = sizes[size];
   return {
     height: s.height,
@@ -78,7 +78,7 @@ export const getSizeStyle = (size: ButtonSize, hasIcon: boolean) => {
   };
 };
 
-export const getVariantStyle = (
+export const getVariantStyles = (
   variant: ButtonVariant,
   point: Point,
   pressed: boolean,
