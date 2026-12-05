@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/fredoka": "^0.4.1",
+    "@expo-google-fonts/gamja-flower": "^0.4.1",
     "@expo/ui": "~58.0.30",
     "expo": "~58.1.0",
     "expo-constants": "~58.0.16",
