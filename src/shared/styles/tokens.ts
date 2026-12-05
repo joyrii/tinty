@@ -57,7 +57,7 @@ export const color = {
   },
   nav: {
     active: atomic.grey[900],
-    inactive: atomic.grey[500],
+    inactive: atomic.grey[600],
   },
   status: {
     danger: atomic.red[500],
@@ -81,7 +81,6 @@ export type Point = {
   subtle: string;
   line: string;
   onPoint: string;
-  needsOutline: boolean;
   nearInk: boolean;
 };
 
@@ -183,7 +182,6 @@ export function makePoint(hex: string): Point {
     subtle: tone(pointTone.subtle),
     line: tone(pointTone.line),
     onPoint: contrast(main, ink) >= contrast(main, light) ? ink : light,
-    needsOutline: contrast(main, color.bg.canvas) < 1.5,
     nearInk: contrast(daily, ink) < 1.6,
   };
 }
@@ -228,11 +226,11 @@ const t = (
   fontSize,
   lineHeight,
   letterSpacing: +((fontSize * letterSpacingPct) / 100).toFixed(2),
+  includeFontPadding: false,
 });
 
 export const text = {
   displayDate: t(font.numSemiBold, 36, 44),
-  displayHex: t(font.numMedium, 28, 34),
   titleLg: t(font.semibold, 22, 30, -2),
   titleMd: t(font.semibold, 18, 26, -2),
   titleSm: t(font.semibold, 16, 24, -1),
@@ -240,6 +238,9 @@ export const text = {
   bodyLgStrong: t(font.medium, 15, 22, -1),
   bodyMd: t(font.regular, 14, 20, -1),
   bodyMdStrong: t(font.medium, 14, 20, -1),
+  buttonLg: t(font.semibold, 15, 22, -1),
+  buttonMd: t(font.semibold, 14, 20, -1),
+  buttonSm: t(font.semibold, 12, 16),
   labelMd: t(font.medium, 12, 16),
   labelSm: t(font.medium, 11, 15),
   caption: t(font.regular, 11, 15),
@@ -300,7 +301,7 @@ export const shadow = {
   },
 } as const;
 
-export const iconSize = { sm: 16, md: 20, lg: 24 } as const;
+export const iconSize = { '2xs': 14, xs: 16, sm: 18, md: 20, lg: 24 } as const;
 export const borderWidth = { hairline: 1, focus: 1.5 } as const;
 export const motion = { fast: 150, base: 220, slow: 320 } as const;
 
@@ -323,3 +324,10 @@ export const limits = {
   dayLine: 50,
   photoLongEdge: 2048,
 } as const;
+
+export const pressedColor = (hex: string) => {
+  const [r, g, b] = hexToRgb(hex);
+  const [ir, ig, ib] = hexToRgb(atomic.grey[900]);
+  const mix = (c: number, ink: number) => c + (ink - c) * 0.14;
+  return rgbToHex([mix(r, ir), mix(g, ig), mix(b, ib)]);
+};
