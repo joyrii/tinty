@@ -7,5 +7,5 @@ export default function RootLayout() {
   const [loaded] = useFonts(fonts);
   if (!loaded) return null;
 
-  return <Stack />;
+  return <Stack screenOptions={{ headerShown: false }} />;
 }
