@@ -325,9 +325,9 @@ export const limits = {
   photoLongEdge: 2048,
 } as const;
 
-export const pressedColor = (hex: string) => {
+export const pressedColor = (hex: string, amount = 0.14) => {
   const [r, g, b] = hexToRgb(hex);
   const [ir, ig, ib] = hexToRgb(atomic.grey[900]);
-  const mix = (c: number, ink: number) => c + (ink - c) * 0.14;
+  const mix = (c: number, ink: number) => c + (ink - c) * amount;
   return rgbToHex([mix(r, ir), mix(g, ig), mix(b, ib)]);
 };
