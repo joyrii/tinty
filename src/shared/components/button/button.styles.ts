@@ -11,7 +11,7 @@ import {
   text,
 } from '@/shared/styles/tokens';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 export const sizes = {
   lg: {
@@ -94,6 +94,11 @@ export const getVariantStyles = (
     if (pressed) return [styles.secondary, styles.secondaryPressed];
     return styles.secondary;
   }
+  if (variant === 'danger') {
+    if (disabled) return styles.primaryDisabled;
+    if (pressed) return { backgroundColor: pressedColor(color.status.danger) };
+    return { backgroundColor: color.status.danger };
+  }
   if (pressed && !disabled) return { backgroundColor: point.subtle };
   return null;
 };
@@ -106,5 +111,6 @@ export const getTextColor = (
   if (disabled) return color.text.disabled;
   if (variant === 'primary') return point.onPoint;
   if (variant === 'secondary') return color.text.primary;
+  if (variant === 'danger') return color.text.inverse;
   return point.strong;
 };
