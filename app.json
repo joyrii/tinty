@@ -6,7 +6,13 @@
     "orientation": "portrait",
     "scheme": "tinty",
     "userInterfaceStyle": "automatic",
+    "icon": "./src/shared/assets/icons/app/icon.png",
     "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./src/shared/assets/icons/app/adaptive-icon.png",
+        "monochromeImage": "./src/shared/assets/icons/app/monochrome-icon.png",
+        "backgroundColor": "#FAFAF7"
+      },
       "predictiveBackGestureEnabled": false
     },
     "web": {
