@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { loadOnboardingDone } from '@/domains/onboarding/utils/onboarding-storage';
 import { getLetterEntering, splashMotion } from '@/pages/splash/splash.motion';
 import { styles } from '@/pages/splash/splash.styles';
 import { contents } from '@/pages/splash/splash-contents';
@@ -15,8 +16,9 @@ const letters = contents.tagline.split('');
 
 export const Splash = () => {
   useEffect(() => {
+    const nextRoute = loadOnboardingDone() ? '/today' : '/onboarding';
     const timer = setTimeout(
-      () => router.replace('/today'),
+      () => router.replace(nextRoute),
       splashMotion.total,
     );
     return () => clearTimeout(timer);
