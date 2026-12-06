@@ -8,9 +8,12 @@ import {
   type DayAction,
   DayActions,
 } from '@/domains/archive/components/day-actions/day-actions';
+import { DayMemoSheet } from '@/domains/archive/components/day-memo-sheet/day-memo-sheet';
+import { RemainingPhotosSheet } from '@/domains/archive/components/remaining-photos-sheet/remaining-photos-sheet';
 import { GridCapture } from '@/domains/grid/components/grid-capture/grid-capture';
 import { GridPreview } from '@/domains/grid/components/grid-preview/grid-preview';
 import { useGridExport } from '@/domains/grid/hooks/use-grid-export';
+import { getCellCount } from '@/domains/grid/utils/grid-layout';
 import { getGridSettings } from '@/domains/grid/utils/grid-settings';
 import { useRecord } from '@/domains/record/hooks/use-record';
 import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
@@ -20,11 +23,24 @@ import {
   getTopPosition,
   styles,
 } from '@/pages/day-detail/day-detail.styles';
-import { contents } from '@/pages/day-detail/day-detail-contents';
-import { EditIcon, ShareIcon } from '@/shared/assets/icons';
+import {
+  contents,
+  getRemainingLabel,
+} from '@/pages/day-detail/day-detail-contents';
+import {
+  EditIcon,
+  ImageIcon,
+  MemoIcon,
+  MoreIcon,
+  ShareIcon,
+} from '@/shared/assets/icons';
+import { Dialog } from '@/shared/components/dialog/dialog';
+import { IconButton } from '@/shared/components/icon-button/icon-button';
 import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
 import { motion } from '@/shared/styles/tokens';
 import { formatFullDate, fromDateKey } from '@/shared/utils/date';
+
+type DaySheet = 'memo' | 'remaining';
 
 export const DayDetail = () => {
   const { date } = useLocalSearchParams<{ date: string }>();
@@ -33,21 +49,51 @@ export const DayDetail = () => {
   const { top, bottom } = useSafeAreaInsets();
 
   const { point } = useTodayColor(date);
-  const { photos, grid } = useRecord(date);
+  const { photos, grid, clear } = useRecord(date);
   const { captureTarget, share } = useGridExport();
 
   const [actionsVisible, setActionsVisible] = useState(false);
+  const [sheet, setSheet] = useState<DaySheet>();
+  const [deleteVisible, setDeleteVisible] = useState(false);
 
   const settings = getGridSettings(grid, photos.length);
   const photoUris = photos.map((photo) => photo.uri);
+  const remaining = photoUris.slice(getCellCount(settings.layout));
+
+  const openRecord = () => {
+    setSheet(undefined);
+    router.push({ pathname: '/record', params: { date } });
+  };
+
+  const openGrid = () => {
+    setSheet(undefined);
+    router.push({ pathname: '/grid', params: { date } });
+  };
+
+  const handleDelete = () => {
+    clear();
+    setDeleteVisible(false);
+    router.back();
+  };
 
   const actions: DayAction[] = [
     {
-      key: 'edit',
-      label: contents.edit,
-      icon: EditIcon,
-      onPress: () => router.push({ pathname: '/grid', params: { date } }),
+      key: 'memo',
+      label: contents.memo,
+      icon: MemoIcon,
+      onPress: () => setSheet('memo'),
     },
+    ...(remaining.length > 0
+      ? [
+          {
+            key: 'remaining',
+            label: getRemainingLabel(remaining.length),
+            icon: ImageIcon,
+            onPress: () => setSheet('remaining'),
+          },
+        ]
+      : []),
+    { key: 'edit', label: contents.edit, icon: EditIcon, onPress: openGrid },
     { key: 'share', label: contents.share, icon: ShareIcon, onPress: share },
   ];
 
@@ -77,7 +123,17 @@ export const DayDetail = () => {
             exiting={FadeOut.duration(motion.base)}
             style={[styles.top, getTopPosition(top)]}
           >
-            <TopAppBar title={formatFullDate(fromDateKey(date))} type="back" />
+            <TopAppBar
+              title={formatFullDate(fromDateKey(date))}
+              type="back"
+              action={
+                <IconButton
+                  icon={MoreIcon}
+                  accessibilityLabel={contents.more}
+                  onPress={() => setDeleteVisible(true)}
+                />
+              }
+            />
           </Animated.View>
           <DayActions
             actions={actions}
@@ -91,6 +147,34 @@ export const DayDetail = () => {
         photos={photoUris}
         settings={settings}
         point={point}
+      />
+
+      <DayMemoSheet
+        visible={sheet === 'memo'}
+        dayLine={settings.dayLine}
+        photos={photos}
+        point={point}
+        onEdit={openRecord}
+        onClose={() => setSheet(undefined)}
+      />
+
+      <RemainingPhotosSheet
+        visible={sheet === 'remaining'}
+        photos={remaining}
+        point={point}
+        onRemake={openGrid}
+        onClose={() => setSheet(undefined)}
+      />
+
+      <Dialog
+        visible={deleteVisible}
+        type="destructive"
+        title={contents.deleteTitle}
+        body={contents.deleteBody}
+        confirmLabel={contents.deleteConfirm}
+        point={point}
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteVisible(false)}
       />
     </Pressable>
   );
