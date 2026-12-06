@@ -85,3 +85,8 @@ export const deletePhoto = (uri: string) => {
   const file = new File(uri);
   if (file.exists) file.delete();
 };
+
+export const listPhotoFiles = () => {
+  if (!photoDirectory.exists) return [];
+  return photoDirectory.list().filter((item) => item instanceof File);
+};
