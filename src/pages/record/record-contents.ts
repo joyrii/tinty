@@ -1,4 +1,5 @@
 export const contents = {
+  title: '기록하기',
   band: '오늘의 색',
   emptyTitle: '사진',
   emptyCaption: '몇 장이든 괜찮아요',

@@ -3,7 +3,10 @@ import { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CameraDenied } from '@/domains/record/components/camera-denied/camera-denied';
 import { PhotoMemoSheet } from '@/domains/record/components/photo-memo-sheet/photo-memo-sheet';
+import { PhotoSourceSheet } from '@/domains/record/components/photo-source-sheet/photo-source-sheet';
+import { useCameraDenied } from '@/domains/record/hooks/use-camera-denied';
 import { useRecord } from '@/domains/record/hooks/use-record';
 import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
 import {
@@ -30,8 +33,12 @@ export const Record = () => {
   const dateKey = toDateKey(day);
 
   const { point } = useTodayColor(dateKey);
-  const { photos, addPhotos, removePhoto, updateMemo } = useRecord(dateKey);
+  const { photos, addFromLibrary, addFromCamera, removePhoto, updateMemo } =
+    useRecord(dateKey);
+  const { denied, setDenied } = useCameraDenied();
+
   const [memoUri, setMemoUri] = useState<string>();
+  const [sourceVisible, setSourceVisible] = useState(false);
 
   const { width } = useWindowDimensions();
   const tileSize = getTileSize(width);
@@ -45,9 +52,33 @@ export const Record = () => {
     setMemoUri(undefined);
   };
 
+  const chooseCamera = async () => {
+    setSourceVisible(false);
+    if ((await addFromCamera()) === 'denied') setDenied(true);
+  };
+
+  const chooseLibrary = () => {
+    setSourceVisible(false);
+    setDenied(false);
+    addFromLibrary();
+  };
+
+  if (denied) {
+    return (
+      <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
+        <TopAppBar
+          title={contents.title}
+          type="back"
+          onBack={() => setDenied(false)}
+        />
+        <CameraDenied point={point} onLibrary={chooseLibrary} />
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      <TopAppBar title="기록하기" type="back" />
+      <TopAppBar title={contents.title} type="back" />
 
       <View style={[styles.band, band.band]}>
         <Text style={[styles.bandLabel, band.text]}>{contents.band}</Text>
@@ -74,7 +105,10 @@ export const Record = () => {
               onRemove={() => removePhoto(photo.uri)}
             />
           ))}
-          <AddPhotoTile size={tileSize} onPress={addPhotos} />
+          <AddPhotoTile
+            size={tileSize}
+            onPress={() => setSourceVisible(true)}
+          />
         </View>
 
         {hasPhotos && (
@@ -108,6 +142,14 @@ export const Record = () => {
           style={styles.button}
         />
       </View>
+
+      <PhotoSourceSheet
+        visible={sourceVisible}
+        point={point}
+        onCamera={chooseCamera}
+        onLibrary={chooseLibrary}
+        onClose={() => setSourceVisible(false)}
+      />
 
       {memoPhoto && (
         <PhotoMemoSheet
