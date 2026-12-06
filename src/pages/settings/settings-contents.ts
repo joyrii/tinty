@@ -3,6 +3,7 @@ export const contents = {
   notificationGroup: '알림',
   notification: '하루 한 번 알림',
   notificationTime: '알림 시간',
+  notificationDenied: '알림 권한이 꺼져 있어요. 폰 설정에서 켜 주세요.',
   recordGroup: '기록',
   export: '기록 내보내기 (zip)',
   storage: '사진 저장 공간',
