@@ -1,0 +1,99 @@
+import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { useRecord } from '@/domains/record/hooks/use-record';
+import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
+import {
+  getBandStyles,
+  getTileSize,
+  MEMO_ICON_SIZE,
+  styles,
+} from '@/pages/record/record.styles';
+import { contents, getPhotosTitle } from '@/pages/record/record-contents';
+import { MemoIcon } from '@/shared/assets/icons';
+import { AddPhotoTile } from '@/shared/components/add-photo-tile/add-photo-tile';
+import { Button } from '@/shared/components/button/button';
+import { Character } from '@/shared/components/character/character';
+import { PhotoTile } from '@/shared/components/photo-tile/photo-tile';
+import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
+import { color } from '@/shared/styles/tokens';
+import { formatFullDate, toDateKey } from '@/shared/utils/date';
+
+export const Record = () => {
+  const today = new Date();
+  const dateKey = toDateKey(today);
+
+  const { point } = useTodayColor(dateKey);
+  const { photos, addPhotos, removePhoto } = useRecord(dateKey);
+
+  const { width } = useWindowDimensions();
+  const tileSize = getTileSize(width);
+  const band = getBandStyles(point);
+  const hasPhotos = photos.length > 0;
+
+  return (
+    <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
+      <TopAppBar title="기록하기" type="back" />
+
+      <View style={[styles.band, band.band]}>
+        <Text style={[styles.bandLabel, band.text]}>{contents.band}</Text>
+        <Text style={[styles.bandDate, band.text]}>
+          {formatFullDate(today)}
+        </Text>
+      </View>
+
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.head}>
+          <Text style={styles.title}>{getPhotosTitle(photos.length)}</Text>
+          {!hasPhotos && (
+            <Text style={styles.caption}>{contents.emptyCaption}</Text>
+          )}
+        </View>
+
+        <View style={styles.grid}>
+          {photos.map((photo, index) => (
+            <PhotoTile
+              key={photo.uri}
+              uri={photo.uri}
+              order={index + 1}
+              hasMemo={photo.memo.length > 0}
+              size={tileSize}
+              onPress={() => {}}
+              onRemove={() => removePhoto(photo.uri)}
+            />
+          ))}
+          <AddPhotoTile size={tileSize} onPress={addPhotos} />
+        </View>
+
+        {hasPhotos && (
+          <View style={styles.memoHint}>
+            <MemoIcon
+              width={MEMO_ICON_SIZE}
+              height={MEMO_ICON_SIZE}
+              color={color.icon.secondary}
+            />
+            <Text style={styles.memoHintText}>{contents.memoHint}</Text>
+          </View>
+        )}
+
+        {!hasPhotos && (
+          <View style={styles.emptyHint}>
+            <Character size="sm" color={point.daily} />
+            <Text style={styles.emptyHintText}>{contents.emptyHint}</Text>
+          </View>
+        )}
+      </ScrollView>
+
+      <View style={styles.bottomBar}>
+        <Button
+          label={contents.gridButton}
+          size="lg"
+          point={point}
+          disabled={!hasPhotos}
+          onPress={() => {}}
+          style={styles.button}
+        />
+      </View>
+    </SafeAreaView>
+  );
+};

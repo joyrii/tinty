@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -6,6 +7,7 @@ import { ThisWeek } from '@/domains/home/components/this-week/this-week';
 import { TodayColorCard } from '@/domains/home/components/today-color-card/today-color-card';
 import { type TodayColorCardState } from '@/domains/home/components/today-color-card/today-color-card.styles';
 import { TodayColorModal } from '@/domains/home/components/today-color-modal/today-color-modal';
+import { useRecord } from '@/domains/record/hooks/use-record';
 import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
 import {
   loadWeekColors,
@@ -13,7 +15,6 @@ import {
 } from '@/domains/today-color/utils/today-color-storage';
 import { styles } from '@/pages/home/home.styles';
 import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
-import { brandPoint, makePoint } from '@/shared/styles/tokens';
 import {
   formatFullDate,
   getWeekdayIndex,
@@ -29,20 +30,17 @@ const getCardState = (
   return 'unrecorded';
 };
 
-const getTodayPoint = (todayColor: TodayColor | undefined) => {
-  if (!todayColor?.confirmed) return brandPoint;
-  return makePoint(todayColor.hex);
-};
-
 export const Home = () => {
+  const router = useRouter();
   const today = new Date();
-  const { todayColor, draw, reroll, confirm } = useTodayColor(toDateKey(today));
+  const dateKey = toDateKey(today);
+
+  const { todayColor, point, draw, reroll, confirm } = useTodayColor(dateKey);
+  const { photos } = useRecord(dateKey);
 
   const [modalVisible, setModalVisible] = useState(false);
-  const [recorded, setRecorded] = useState(false);
 
-  const state = getCardState(todayColor, recorded);
-  const point = getTodayPoint(todayColor);
+  const state = getCardState(todayColor, photos.length > 0);
   const weekColors = loadWeekColors(today);
 
   const handleCardPress = () => {
@@ -52,7 +50,7 @@ export const Home = () => {
       return;
     }
 
-    if (state === 'unrecorded') setRecorded(true);
+    router.push('/record');
   };
 
   const handleConfirm = () => {
@@ -70,6 +68,7 @@ export const Home = () => {
           <TodayColorCard
             state={state}
             point={point}
+            photos={photos.map((photo) => photo.uri)}
             onPress={handleCardPress}
           />
         </View>
