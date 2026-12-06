@@ -62,6 +62,10 @@ export const styles = StyleSheet.create({
   recap: {
     marginTop: space['2xl'],
   },
+
+  empty: {
+    marginTop: space['2xl'],
+  },
 });
 
 export const getNavStyles = (visible: boolean) => {
