@@ -1,8 +1,10 @@
 import { StyleSheet } from 'react-native';
+import { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 
 import {
   color,
   iconSize,
+  motion,
   radius,
   shadow,
   space,
@@ -12,6 +14,9 @@ import {
 export type ToastType = keyof typeof iconColors;
 
 export const ICON_SIZE = iconSize.md;
+
+export const enterAnimation = FadeInDown.duration(motion.slow);
+export const exitAnimation = FadeOutDown.duration(motion.slow);
 
 export const styles = StyleSheet.create({
   base: {
