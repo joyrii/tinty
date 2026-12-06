@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { CameraDenied } from '@/domains/record/components/camera-denied/camera-denied';
 import { PhotoMemoSheet } from '@/domains/record/components/photo-memo-sheet/photo-memo-sheet';
 import { PhotoSourceSheet } from '@/domains/record/components/photo-source-sheet/photo-source-sheet';
+import { SortablePhotoGrid } from '@/domains/record/components/sortable-photo-grid/sortable-photo-grid';
 import { useCameraDenied } from '@/domains/record/hooks/use-camera-denied';
 import { useRecord } from '@/domains/record/hooks/use-record';
 import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
@@ -15,12 +16,14 @@ import {
   MEMO_ICON_SIZE,
   styles,
 } from '@/pages/record/record.styles';
-import { contents, getPhotosTitle } from '@/pages/record/record-contents';
+import {
+  contents,
+  getHeadCaption,
+  getPhotosTitle,
+} from '@/pages/record/record-contents';
 import { MemoIcon } from '@/shared/assets/icons';
-import { AddPhotoTile } from '@/shared/components/add-photo-tile/add-photo-tile';
 import { Button } from '@/shared/components/button/button';
 import { Character } from '@/shared/components/character/character';
-import { PhotoTile } from '@/shared/components/photo-tile/photo-tile';
 import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
 import { color } from '@/shared/styles/tokens';
 import { formatFullDate, fromDateKey, toDateKey } from '@/shared/utils/date';
@@ -33,8 +36,14 @@ export const Record = () => {
   const dateKey = toDateKey(day);
 
   const { point } = useTodayColor(dateKey);
-  const { photos, addFromLibrary, addFromCamera, removePhoto, updateMemo } =
-    useRecord(dateKey);
+  const {
+    photos,
+    addFromLibrary,
+    addFromCamera,
+    removePhoto,
+    updateMemo,
+    reorderPhotos,
+  } = useRecord(dateKey);
   const { denied, setDenied } = useCameraDenied();
 
   const [memoUri, setMemoUri] = useState<string>();
@@ -44,6 +53,7 @@ export const Record = () => {
   const tileSize = getTileSize(width);
   const band = getBandStyles(point);
   const hasPhotos = photos.length > 0;
+  const headCaption = getHeadCaption(photos.length);
   const memoIndex = photos.findIndex((photo) => photo.uri === memoUri);
   const memoPhoto = photos[memoIndex];
 
@@ -88,28 +98,17 @@ export const Record = () => {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.head}>
           <Text style={styles.title}>{getPhotosTitle(photos.length)}</Text>
-          {!hasPhotos && (
-            <Text style={styles.caption}>{contents.emptyCaption}</Text>
-          )}
+          {headCaption && <Text style={styles.caption}>{headCaption}</Text>}
         </View>
 
-        <View style={styles.grid}>
-          {photos.map((photo, index) => (
-            <PhotoTile
-              key={photo.uri}
-              uri={photo.uri}
-              order={index + 1}
-              hasMemo={photo.memo.length > 0}
-              size={tileSize}
-              onPress={() => setMemoUri(photo.uri)}
-              onRemove={() => removePhoto(photo.uri)}
-            />
-          ))}
-          <AddPhotoTile
-            size={tileSize}
-            onPress={() => setSourceVisible(true)}
-          />
-        </View>
+        <SortablePhotoGrid
+          photos={photos}
+          tileSize={tileSize}
+          onPress={setMemoUri}
+          onRemove={removePhoto}
+          onAdd={() => setSourceVisible(true)}
+          onReorder={reorderPhotos}
+        />
 
         {hasPhotos && (
           <View style={styles.memoHint}>
