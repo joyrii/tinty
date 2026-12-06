@@ -58,12 +58,6 @@ export const styles = StyleSheet.create({
     color: color.text.tertiary,
   },
 
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: space.sm,
-  },
-
   memoHint: {
     flexDirection: 'row',
     alignItems: 'center',

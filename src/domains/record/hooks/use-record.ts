@@ -68,6 +68,13 @@ export const useRecord = (dateKey: string) => {
     });
   };
 
+  const reorderPhotos = (uris: string[]) => {
+    const photos = uris
+      .map((uri) => record.photos.find((photo) => photo.uri === uri))
+      .filter((photo) => photo !== undefined);
+    update({ ...record, photos });
+  };
+
   const updateGrid = (grid: GridSettings) => {
     update({ ...record, grid });
   };
@@ -84,6 +91,7 @@ export const useRecord = (dateKey: string) => {
     addFromCamera,
     removePhoto,
     updateMemo,
+    reorderPhotos,
     updateGrid,
     clear,
   };
