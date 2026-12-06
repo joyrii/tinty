@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/domains/settings/hooks/use-settings';
 import { formatTime } from '@/domains/settings/utils/settings-storage';
+import { openTimePicker } from '@/domains/settings/utils/time-picker';
 import { useTodayPoint } from '@/domains/today-color/hooks/use-today-point';
 import { styles } from '@/pages/settings/settings.styles';
 import { contents } from '@/pages/settings/settings-contents';
@@ -23,11 +24,16 @@ import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
 const APP_VERSION = Constants.expoConfig?.version ?? '';
 
 export const Settings = () => {
-  const { settings, update } = useSettings();
+  const { settings, notificationOn, toggleNotification, changeTime } =
+    useSettings();
   const toast = useToast();
   const point = useTodayPoint();
 
   const showComingSoon = () => toast.show(contents.comingSoon);
+
+  const handleNotification = async () => {
+    if (!(await toggleNotification())) toast.show(contents.notificationDenied);
+  };
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -39,16 +45,16 @@ export const Settings = () => {
           title={contents.notification}
           icon={BellIcon}
           trailing="switch"
-          checked={settings.notification}
+          checked={notificationOn}
           point={point}
-          onPress={() => update({ notification: !settings.notification })}
+          onPress={() => handleNotification()}
         />
         <ListItem
           title={contents.notificationTime}
           icon={BellIcon}
           trailing="value"
           value={formatTime(settings.notificationTime)}
-          onPress={showComingSoon}
+          onPress={() => openTimePicker(settings.notificationTime, changeTime)}
         />
 
         <Text style={styles.group}>{contents.recordGroup}</Text>
