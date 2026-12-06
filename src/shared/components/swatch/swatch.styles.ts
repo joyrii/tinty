@@ -65,6 +65,7 @@ export const getCircleStyles = (fill?: string) => {
   return {
     backgroundColor: fill,
     borderWidth: borderWidth.hairline,
+    borderStyle: 'solid' as const,
     borderColor: color.border.subtle,
   };
 };
