@@ -1,0 +1,132 @@
+import { ScrollView, Text, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { GridPreview } from '@/domains/grid/components/grid-preview/grid-preview';
+import { LayoutOption } from '@/domains/grid/components/layout-option/layout-option';
+import { borderOptions } from '@/domains/grid/utils/grid-border';
+import { recommendLayout } from '@/domains/grid/utils/grid-layout';
+import { useRecord } from '@/domains/record/hooks/use-record';
+import { type GridSettings } from '@/domains/record/utils/record-storage';
+import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
+import {
+  EDIT_ICON_SIZE,
+  PREVIEW_WIDTH,
+  styles,
+} from '@/pages/grid/grid.styles';
+import { contents, getLayoutCaption } from '@/pages/grid/grid-contents';
+import { DownloadIcon, EditIcon, ShareIcon } from '@/shared/assets/icons';
+import { Button } from '@/shared/components/button/button';
+import { Chip } from '@/shared/components/chip/chip';
+import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
+import { color, gridImage, limits } from '@/shared/styles/tokens';
+import { toDateKey } from '@/shared/utils/date';
+
+export const Grid = () => {
+  const dateKey = toDateKey(new Date());
+
+  const { point } = useTodayColor(dateKey);
+  const { photos, grid, updateGrid } = useRecord(dateKey);
+
+  const settings: GridSettings = grid ?? {
+    layout: recommendLayout(photos.length),
+    border: 'daily',
+    dayLine: '',
+  };
+
+  const change = (next: Partial<GridSettings>) =>
+    updateGrid({ ...settings, ...next });
+
+  return (
+    <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
+      <TopAppBar title={contents.title} type="back" />
+
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.preview}>
+          <GridPreview
+            photos={photos.map((photo) => photo.uri)}
+            layout={settings.layout}
+            border={settings.border}
+            point={point}
+            width={PREVIEW_WIDTH}
+          />
+        </View>
+
+        <View style={styles.dayLine}>
+          <EditIcon
+            width={EDIT_ICON_SIZE}
+            height={EDIT_ICON_SIZE}
+            color={color.icon.secondary}
+          />
+          <TextInput
+            style={styles.dayLineInput}
+            value={settings.dayLine}
+            onChangeText={(dayLine) => change({ dayLine })}
+            placeholder={contents.dayLinePlaceholder}
+            placeholderTextColor={color.text.tertiary}
+            maxLength={limits.dayLine}
+            cursorColor={point.strong}
+            selectionColor={point.line}
+            accessibilityLabel={contents.dayLinePlaceholder}
+          />
+        </View>
+
+        <View style={styles.section}>
+          <View style={styles.sectionHead}>
+            <Text style={styles.sectionTitle}>{contents.layout}</Text>
+            <Text style={styles.caption}>
+              {getLayoutCaption(photos.length)}
+            </Text>
+          </View>
+          <View style={styles.layouts} accessibilityRole="radiogroup">
+            {gridImage.layouts.map((layout) => (
+              <LayoutOption
+                key={layout}
+                layout={layout}
+                selected={settings.layout === layout}
+                point={point}
+                onPress={() => change({ layout })}
+              />
+            ))}
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{contents.border}</Text>
+          <View style={styles.borders}>
+            {borderOptions.map(({ key, label }) => (
+              <Chip
+                key={key}
+                label={label}
+                selected={settings.border === key}
+                point={point}
+                onPress={() => change({ border: key })}
+              />
+            ))}
+          </View>
+        </View>
+      </ScrollView>
+
+      <View style={styles.bottomBar}>
+        <Button
+          label={contents.share}
+          variant="secondary"
+          size="lg"
+          icon={ShareIcon}
+          point={point}
+          onPress={() => {}}
+        />
+        <Button
+          label={contents.save}
+          size="lg"
+          icon={DownloadIcon}
+          point={point}
+          onPress={() => {}}
+          style={styles.save}
+        />
+      </View>
+    </SafeAreaView>
+  );
+};
