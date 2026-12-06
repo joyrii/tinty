@@ -23,7 +23,7 @@ export const contents = {
     button: {
       label: '이어서 기록하기',
       variant: 'secondary',
-      size: 'md',
+      size: 'lg',
     },
   },
 } as const;
