@@ -5,7 +5,12 @@ import {
   saveTodayColor,
   type TodayColor,
 } from '@/domains/today-color/utils/today-color-storage';
-import { randomDailyHex } from '@/shared/styles/tokens';
+import { brandPoint, makePoint, randomDailyHex } from '@/shared/styles/tokens';
+
+const getPoint = (todayColor: TodayColor | undefined) => {
+  if (!todayColor?.confirmed) return brandPoint;
+  return makePoint(todayColor.hex);
+};
 
 export const useTodayColor = (dateKey: string) => {
   const [todayColor, setTodayColor] = useState(() => loadTodayColor(dateKey));
@@ -30,5 +35,5 @@ export const useTodayColor = (dateKey: string) => {
     update({ ...todayColor, confirmed: true });
   };
 
-  return { todayColor, draw, reroll, confirm };
+  return { todayColor, point: getPoint(todayColor), draw, reroll, confirm };
 };
