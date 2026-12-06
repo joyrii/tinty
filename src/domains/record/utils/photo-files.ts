@@ -75,8 +75,8 @@ export const keepPhoto = async (photo: PickedPhoto) => {
   photoDirectory.create({ idempotent: true });
 
   const source = new File(await shrinkPhoto(photo));
-  const target = new File(photoDirectory, `${Date.now()}-${source.name}`);
-  source.copySync(target);
+  const id = Math.random().toString(36).slice(2, 8);
+  const target = new File(photoDirectory, `${Date.now()}-${id}-${source.name}`);
 
   return target.uri;
 };
