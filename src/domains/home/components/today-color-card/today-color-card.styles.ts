@@ -95,6 +95,7 @@ export const getThemeStyles = (state: TodayColorCardState, point: Point) => {
     circle: {
       backgroundColor: point.daily,
       borderWidth: borderWidth.hairline,
+      borderStyle: 'solid' as const,
       borderColor: color.border.subtle,
     },
     characterColor: point.daily,
