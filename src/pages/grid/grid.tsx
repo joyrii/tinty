@@ -1,22 +1,34 @@
+import { useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { GridPreview } from '@/domains/grid/components/grid-preview/grid-preview';
 import { LayoutOption } from '@/domains/grid/components/layout-option/layout-option';
+import {
+  type SaveResult,
+  useGridExport,
+} from '@/domains/grid/hooks/use-grid-export';
 import { borderOptions } from '@/domains/grid/utils/grid-border';
 import { recommendLayout } from '@/domains/grid/utils/grid-layout';
 import { useRecord } from '@/domains/record/hooks/use-record';
 import { type GridSettings } from '@/domains/record/utils/record-storage';
 import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
 import {
+  CAPTURE_WIDTH,
   EDIT_ICON_SIZE,
   PREVIEW_WIDTH,
   styles,
 } from '@/pages/grid/grid.styles';
-import { contents, getLayoutCaption } from '@/pages/grid/grid-contents';
+import {
+  contents,
+  getLayoutCaption,
+  saveMessages,
+} from '@/pages/grid/grid-contents';
 import { DownloadIcon, EditIcon, ShareIcon } from '@/shared/assets/icons';
 import { Button } from '@/shared/components/button/button';
 import { Chip } from '@/shared/components/chip/chip';
+import { Toast } from '@/shared/components/toast/toast';
+import { useToast } from '@/shared/components/toast/use-toast';
 import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
 import { color, gridImage, limits } from '@/shared/styles/tokens';
 import { toDateKey } from '@/shared/utils/date';
@@ -33,8 +45,20 @@ export const Grid = () => {
     dayLine: '',
   };
 
+  const { captureTarget, save, share } = useGridExport();
+  const toast = useToast();
+  const [saveType, setSaveType] = useState<SaveResult>('saved');
+
+  const photoUris = photos.map((photo) => photo.uri);
+
   const change = (next: Partial<GridSettings>) =>
     updateGrid({ ...settings, ...next });
+
+  const handleSave = async () => {
+    const result = await save();
+    setSaveType(result);
+    toast.show(saveMessages[result].message);
+  };
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
@@ -46,7 +70,7 @@ export const Grid = () => {
       >
         <View style={styles.preview}>
           <GridPreview
-            photos={photos.map((photo) => photo.uri)}
+            photos={photoUris}
             layout={settings.layout}
             border={settings.border}
             point={point}
@@ -116,17 +140,35 @@ export const Grid = () => {
           size="lg"
           icon={ShareIcon}
           point={point}
-          onPress={() => {}}
+          onPress={share}
         />
         <Button
           label={contents.save}
           size="lg"
           icon={DownloadIcon}
           point={point}
-          onPress={() => {}}
+          onPress={handleSave}
           style={styles.save}
         />
       </View>
+
+      <View ref={captureTarget} collapsable={false} style={styles.capture}>
+        <GridPreview
+          photos={photoUris}
+          layout={settings.layout}
+          border={settings.border}
+          point={point}
+          width={CAPTURE_WIDTH}
+        />
+      </View>
+
+      {toast.message && (
+        <Toast
+          message={toast.message}
+          type={saveMessages[saveType].type}
+          style={styles.toast}
+        />
+      )}
     </SafeAreaView>
   );
 };

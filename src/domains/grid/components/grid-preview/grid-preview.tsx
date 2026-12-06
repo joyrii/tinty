@@ -1,8 +1,12 @@
 import { Image, View } from 'react-native';
 
+import { GridMark } from '@/domains/grid/components/grid-mark/grid-mark';
 import {
   getCanvasStyles,
   getEmptyCellStyles,
+  getGridMarkTone,
+  getMarkHeight,
+  getMarkPosition,
   getRowStyles,
   styles,
 } from '@/domains/grid/components/grid-preview/grid-preview.styles';
@@ -51,6 +55,13 @@ export const GridPreview = ({
           })}
         </View>
       ))}
+
+      <View style={[styles.mark, getMarkPosition(width, border)]}>
+        <GridMark
+          height={getMarkHeight(width)}
+          tone={getGridMarkTone(border, point)}
+        />
+      </View>
     </View>
   );
 };
