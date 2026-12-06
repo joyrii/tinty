@@ -1,5 +1,3 @@
-import { Redirect } from 'expo-router';
+import { Splash } from '@/pages/splash/splash';
 
-export default function Index() {
-  return <Redirect href="/today" />;
-}
+export default Splash;
