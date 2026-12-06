@@ -90,3 +90,9 @@ export const listPhotoFiles = () => {
   if (!photoDirectory.exists) return [];
   return photoDirectory.list().filter((item) => item instanceof File);
 };
+
+export const getPhotoUsage = () => {
+  const files = listPhotoFiles();
+  const bytes = files.reduce((sum, file) => sum + file.size, 0);
+  return { count: files.length, bytes };
+};
