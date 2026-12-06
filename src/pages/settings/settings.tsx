@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { MockDataSection } from '@/domains/mock/components/mock-data-section/mock-data-section';
 import { usePhotoUsage } from '@/domains/settings/hooks/use-photo-usage';
 import { useSettings } from '@/domains/settings/hooks/use-settings';
 import { shareBackup } from '@/domains/settings/utils/record-backup';
@@ -99,6 +100,8 @@ export const Settings = () => {
           trailing="value"
           value={APP_VERSION}
         />
+
+        {__DEV__ && <MockDataSection onMessage={toast.show} />}
 
         <View style={styles.brand}>
           <Text style={styles.logo}>{contents.logo}</Text>
