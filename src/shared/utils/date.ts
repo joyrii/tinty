@@ -13,3 +13,6 @@ export const formatFullDate = (date: Date) => {
 };
 
 export const getWeekdayIndex = (date: Date) => (date.getDay() + 6) % 7;
+
+export const formatMonthDay = (date: Date) =>
+  date.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
