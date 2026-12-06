@@ -72,6 +72,13 @@ export const getColorStyles = (
       borderStyle: 'dashed' as const,
     };
   }
+  if (state === 'empty' || state === 'future') {
+    return {
+      borderWidth: borderWidth.focus,
+      borderColor: color.border.default,
+      borderStyle: 'dashed' as const,
+    };
+  }
   if (!dayColor) return undefined;
   if (state === 'recorded' || state === 'today' || state === 'selected') {
     return {
