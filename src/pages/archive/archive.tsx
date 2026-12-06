@@ -1,8 +1,12 @@
+import { useRouter } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Day } from '@/domains/archive/components/day/day';
-import { useArchiveMonth } from '@/domains/archive/hooks/use-archive-month';
+import {
+  type ArchiveDay,
+  useArchiveMonth,
+} from '@/domains/archive/hooks/use-archive-month';
 import { getDayState } from '@/domains/archive/utils/calendar';
 import {
   getNavStyles,
@@ -16,6 +20,7 @@ import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
 import { formatYearMonth } from '@/shared/utils/date';
 
 export const Archive = () => {
+  const router = useRouter();
   const {
     month,
     weeks,
@@ -26,6 +31,12 @@ export const Archive = () => {
     goPrev,
     goNext,
   } = useArchiveMonth();
+
+  const getDayPress = (day: ArchiveDay) => {
+    if (!day.color) return undefined;
+    return () =>
+      router.push({ pathname: '/day/[date]', params: { date: day.dateKey } });
+  };
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -80,6 +91,7 @@ export const Archive = () => {
                     state={getDayState(day.dateKey, todayKey, !!day.color)}
                     color={day.color}
                     point={point}
+                    onPress={getDayPress(day)}
                   />
                 );
               })}
