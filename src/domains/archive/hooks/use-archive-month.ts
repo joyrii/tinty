@@ -3,7 +3,6 @@ import { useCallback, useState } from 'react';
 
 import { getMonthWeeks, toMonthKey } from '@/domains/archive/utils/calendar';
 import { loadRecordedColor, RecapColor } from '@/domains/archive/utils/recap';
-import { loadRecord } from '@/domains/record/utils/record-storage';
 import { getPoint } from '@/domains/today-color/hooks/use-today-color';
 import {
   loadFirstDateKey,
