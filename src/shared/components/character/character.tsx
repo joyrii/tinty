@@ -6,7 +6,8 @@ import {
   type CharacterSize,
   DEFAULT_FILL,
   fillOpacity,
-  getLineColor,
+  getBodyColor,
+  LINE_COLOR,
   sizes,
 } from '@/shared/components/character/character.styles';
 
@@ -23,22 +24,22 @@ export const Character = ({
 }: CharacterProps) => {
   const { width, height } = sizes[size];
   const isResting = mood === 'rest';
-  const lineColor = getLineColor(color);
+  const bodyColor = getBodyColor(color);
 
   return (
     <Graphic width={width} height={height} viewBox="0 0 108 120" fill="none">
-      <Path d={paths.body} fill={color} opacity={fillOpacity[mood]} />
+      <Path d={paths.body} fill={bodyColor} opacity={fillOpacity[mood]} />
 
       <Path
         d={paths.outline}
-        stroke={lineColor}
+        stroke={LINE_COLOR}
         strokeWidth={4.08}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <Path
         d={paths.sprout}
-        stroke={lineColor}
+        stroke={LINE_COLOR}
         strokeWidth={4.08}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -48,27 +49,27 @@ export const Character = ({
         <>
           <Path
             d={paths.restEyeLeft}
-            stroke={lineColor}
+            stroke={LINE_COLOR}
             strokeWidth={3.12}
             strokeLinecap="round"
           />
           <Path
             d={paths.restEyeRight}
-            stroke={lineColor}
+            stroke={LINE_COLOR}
             strokeWidth={3.12}
             strokeLinecap="round"
           />
         </>
       ) : (
         <>
-          <Path d={paths.eyeLeft} fill={lineColor} />
-          <Path d={paths.eyeRight} fill={lineColor} />
+          <Path d={paths.eyeLeft} fill={LINE_COLOR} />
+          <Path d={paths.eyeRight} fill={LINE_COLOR} />
         </>
       )}
 
       <Path
         d={paths.mouth}
-        stroke={lineColor}
+        stroke={LINE_COLOR}
         strokeWidth={3}
         strokeLinecap="round"
       />
