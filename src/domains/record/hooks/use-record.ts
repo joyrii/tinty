@@ -56,6 +56,11 @@ export const useRecord = (dateKey: string) => {
     update({ ...record, grid });
   };
 
+  const clear = () => {
+    record.photos.forEach((photo) => deletePhoto(photo.uri));
+    update({ photos: [] });
+  };
+
   return {
     photos: record.photos,
     grid: record.grid,
@@ -63,5 +68,6 @@ export const useRecord = (dateKey: string) => {
     removePhoto,
     updateMemo,
     updateGrid,
+    clear,
   };
 };
