@@ -19,3 +19,10 @@ export const contents = {
   tagline: 'COLOR YOUR ORDINARY.',
   comingSoon: '준비 중인 기능입니다.',
 };
+
+const BYTES_PER_MB = 1024 * 1024;
+
+export const formatPhotoUsage = (count: number, bytes: number) => {
+  const mb = (bytes / BYTES_PER_MB).toFixed(1);
+  return `${count}장 · ${mb}MB`;
+};
