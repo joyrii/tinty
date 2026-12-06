@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -22,6 +23,8 @@ import { color } from '@/shared/styles/tokens';
 import { formatFullDate, toDateKey } from '@/shared/utils/date';
 
 export const Record = () => {
+  const router = useRouter();
+
   const today = new Date();
   const dateKey = toDateKey(today);
 
@@ -100,7 +103,7 @@ export const Record = () => {
           size="lg"
           point={point}
           disabled={!hasPhotos}
-          onPress={() => {}}
+          onPress={() => router.push('/grid')}
           style={styles.button}
         />
       </View>

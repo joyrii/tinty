@@ -8,6 +8,7 @@ import {
 } from '@/domains/record/utils/photo-files';
 import {
   type DayRecord,
+  GridSettings,
   loadRecord,
   saveRecord,
 } from '@/domains/record/utils/record-storage';
@@ -51,5 +52,16 @@ export const useRecord = (dateKey: string) => {
     });
   };
 
-  return { photos: record.photos, addPhotos, removePhoto, updateMemo };
+  const updateGrid = (grid: GridSettings) => {
+    update({ ...record, grid });
+  };
+
+  return {
+    photos: record.photos,
+    grid: record.grid,
+    addPhotos,
+    removePhoto,
+    updateMemo,
+    updateGrid,
+  };
 };

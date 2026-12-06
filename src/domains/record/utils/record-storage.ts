@@ -1,12 +1,22 @@
 import Storage from 'expo-sqlite/kv-store';
 
+import { type GridBorder } from '@/domains/grid/utils/grid-border';
+import { type GridLayout } from '@/domains/grid/utils/grid-layout';
+
 export type RecordPhoto = {
   uri: string;
   memo: string;
 };
 
+export type GridSettings = {
+  layout: GridLayout;
+  border: GridBorder;
+  dayLine: string;
+};
+
 export type DayRecord = {
   photos: RecordPhoto[];
+  grid?: GridSettings;
 };
 
 const getKey = (dateKey: string) => `record:${dateKey}`;
