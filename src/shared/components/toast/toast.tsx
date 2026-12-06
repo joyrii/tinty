@@ -1,7 +1,10 @@
-import { StyleProp, Text, View, ViewStyle } from 'react-native';
+import { StyleProp, Text, ViewStyle } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { CheckIcon, InfoIcon } from '@/shared/assets/icons';
 import {
+  enterAnimation,
+  exitAnimation,
   ICON_SIZE,
   iconColors,
   styles,
@@ -24,7 +27,9 @@ export const Toast = ({ message, type = 'info', style }: ToastProps) => {
   const Icon = icons[type];
 
   return (
-    <View
+    <Animated.View
+      entering={enterAnimation}
+      exiting={exitAnimation}
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
       style={[styles.base, style]}
@@ -32,6 +37,6 @@ export const Toast = ({ message, type = 'info', style }: ToastProps) => {
       <Icon width={ICON_SIZE} height={ICON_SIZE} color={iconColors[type]} />
 
       <Text style={styles.message}>{message}</Text>
-    </View>
+    </Animated.View>
   );
 };
