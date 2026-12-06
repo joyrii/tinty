@@ -1,0 +1,18 @@
+export const contents = {
+  title: '설정',
+  notificationGroup: '알림',
+  notification: '하루 한 번 알림',
+  notificationTime: '알림 시간',
+  recordGroup: '기록',
+  export: '기록 내보내기 (zip)',
+  storage: '사진 저장 공간',
+  storageNote:
+    "기록은 이 폰에만 저장돼요. 앱을 지우면 기록도 사라지니, 폰을 바꾸기 전에 '기록 내보내기'로 백업해 주세요.",
+  infoGroup: '정보',
+  privacy: '개인정보처리방침',
+  contact: '문의하기',
+  version: '버전 정보',
+  logo: 'tinty',
+  tagline: 'COLOR YOUR ORDINARY.',
+  comingSoon: '준비 중인 기능입니다.',
+};
