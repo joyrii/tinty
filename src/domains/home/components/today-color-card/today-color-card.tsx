@@ -8,7 +8,7 @@ import {
   styles,
   TodayColorCardState,
 } from '@/domains/home/components/today-color-card/today-color-card.styles';
-import { contents } from '@/domains/home/constants/today-color-card-contents';
+import { contents } from '@/domains/home/components/today-color-card/today-color-card-contents';
 import { Button } from '@/shared/components/button/button';
 import { Character } from '@/shared/components/character/character';
 import { brandPoint, Point } from '@/shared/styles/tokens';
@@ -51,7 +51,7 @@ export const TodayColorCard = ({
 
       <Text style={[styles.hand, theme.hand]}>{hand}</Text>
 
-      {state === 'recorded' && (
+      {state === 'recorded' && photos.length > 0 && (
         <View style={styles.photos}>
           {shownPhotos.map((uri) => (
             <Image key={uri} source={{ uri }} style={styles.photo} />
