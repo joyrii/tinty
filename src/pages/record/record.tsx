@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,13 +20,14 @@ import { Character } from '@/shared/components/character/character';
 import { PhotoTile } from '@/shared/components/photo-tile/photo-tile';
 import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
 import { color } from '@/shared/styles/tokens';
-import { formatFullDate, toDateKey } from '@/shared/utils/date';
+import { formatFullDate, fromDateKey, toDateKey } from '@/shared/utils/date';
 
 export const Record = () => {
   const router = useRouter();
 
-  const today = new Date();
-  const dateKey = toDateKey(today);
+  const { date } = useLocalSearchParams<{ date?: string }>();
+  const day = date ? fromDateKey(date) : new Date();
+  const dateKey = toDateKey(day);
 
   const { point } = useTodayColor(dateKey);
   const { photos, addPhotos, removePhoto, updateMemo } = useRecord(dateKey);
@@ -50,9 +51,7 @@ export const Record = () => {
 
       <View style={[styles.band, band.band]}>
         <Text style={[styles.bandLabel, band.text]}>{contents.band}</Text>
-        <Text style={[styles.bandDate, band.text]}>
-          {formatFullDate(today)}
-        </Text>
+        <Text style={[styles.bandDate, band.text]}>{formatFullDate(day)}</Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
@@ -103,7 +102,9 @@ export const Record = () => {
           size="lg"
           point={point}
           disabled={!hasPhotos}
-          onPress={() => router.push('/grid')}
+          onPress={() =>
+            router.push({ pathname: '/grid', params: { date: dateKey } })
+          }
           style={styles.button}
         />
       </View>
