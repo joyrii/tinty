@@ -3,11 +3,13 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Day } from '@/domains/archive/components/day/day';
+import { RecapEntry } from '@/domains/archive/components/recap-entry/recap-entry';
 import {
   type ArchiveDay,
   useArchiveMonth,
 } from '@/domains/archive/hooks/use-archive-month';
 import { getDayState } from '@/domains/archive/utils/calendar';
+import { getMainHex } from '@/domains/archive/utils/recap';
 import {
   getNavStyles,
   getWeekdayStyles,
@@ -24,6 +26,8 @@ export const Archive = () => {
   const {
     month,
     weeks,
+    monthKey,
+    colors,
     point,
     todayKey,
     canGoPrev,
@@ -101,6 +105,22 @@ export const Archive = () => {
             </View>
           ))}
         </View>
+
+        {colors.length > 0 && (
+          <View style={styles.recap}>
+            <RecapEntry
+              month={month.getMonth() + 1}
+              count={colors.length}
+              hex={getMainHex(colors)}
+              onPress={() =>
+                router.push({
+                  pathname: '/recap/[month]',
+                  params: { month: monthKey },
+                })
+              }
+            />
+          </View>
+        )}
       </ScrollView>
     </SafeAreaView>
   );

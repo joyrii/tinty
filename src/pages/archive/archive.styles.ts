@@ -58,6 +58,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
+
+  recap: {
+    marginTop: space['2xl'],
+  },
 });
 
 export const getNavStyles = (visible: boolean) => {

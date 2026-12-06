@@ -2,6 +2,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 
 import { getMonthWeeks, toMonthKey } from '@/domains/archive/utils/calendar';
+import { loadRecordedColor, RecapColor } from '@/domains/archive/utils/recap';
 import { loadRecord } from '@/domains/record/utils/record-storage';
 import { getPoint } from '@/domains/today-color/hooks/use-today-color';
 import {
@@ -16,20 +17,12 @@ export type ArchiveDay = {
   color?: string;
 };
 
-const loadDayColor = (dateKey: string) => {
-  if (loadRecord(dateKey).photos.length === 0) return undefined;
-
-  const todayColor = loadTodayColor(dateKey);
-  if (!todayColor?.confirmed) return undefined;
-  return todayColor.hex;
-};
-
 const loadMonth = (month: Date) =>
   getMonthWeeks(month).map((week) =>
     week.map((date): ArchiveDay | undefined => {
       if (!date) return undefined;
       const dateKey = toDateKey(date);
-      return { date, dateKey, color: loadDayColor(dateKey) };
+      return { date, dateKey, color: loadRecordedColor(dateKey) };
     }),
   );
 
@@ -53,9 +46,19 @@ export const useArchiveMonth = () => {
 
   const monthKey = toMonthKey(toDateKey(month));
 
+  const colors = weeks
+    .flat()
+    .flatMap((day): RecapColor[] =>
+      day?.color
+        ? [{ dateKey: day.dateKey, day: day.date.getDate(), hex: day.color }]
+        : [],
+    );
+
   return {
     month,
     weeks,
+    monthKey,
+    colors,
     point,
     todayKey,
     canGoPrev: monthKey > firstMonthKey,
