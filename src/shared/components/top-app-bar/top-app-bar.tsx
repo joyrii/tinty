@@ -65,6 +65,7 @@ export const TopAppBar = ({
             onPress={onClose ?? router.back}
           />
         )}
+        {type === 'back' && action}
       </View>
     </View>
   );

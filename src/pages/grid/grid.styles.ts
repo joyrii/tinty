@@ -1,4 +1,4 @@
-import { PixelRatio, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import {
   color,
@@ -15,7 +15,6 @@ const DAY_LINE_HEIGHT = 44;
 export const PREVIEW_WIDTH =
   (PREVIEW_HEIGHT * gridImage.width) / gridImage.height;
 export const EDIT_ICON_SIZE = iconSize.sm;
-export const CAPTURE_WIDTH = gridImage.width / PixelRatio.get();
 
 export const styles = StyleSheet.create({
   screen: {
@@ -93,12 +92,6 @@ export const styles = StyleSheet.create({
 
   save: {
     flex: 1,
-  },
-
-  capture: {
-    position: 'absolute',
-    top: 0,
-    left: -CAPTURE_WIDTH * 2,
   },
 
   toast: {
