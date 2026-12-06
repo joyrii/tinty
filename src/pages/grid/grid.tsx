@@ -1,7 +1,9 @@
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { GridCapture } from '@/domains/grid/components/grid-capture/grid-capture';
 import { GridPreview } from '@/domains/grid/components/grid-preview/grid-preview';
 import { LayoutOption } from '@/domains/grid/components/layout-option/layout-option';
 import {
@@ -9,12 +11,11 @@ import {
   useGridExport,
 } from '@/domains/grid/hooks/use-grid-export';
 import { borderOptions } from '@/domains/grid/utils/grid-border';
-import { recommendLayout } from '@/domains/grid/utils/grid-layout';
+import { getGridSettings } from '@/domains/grid/utils/grid-settings';
 import { useRecord } from '@/domains/record/hooks/use-record';
 import { type GridSettings } from '@/domains/record/utils/record-storage';
 import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
 import {
-  CAPTURE_WIDTH,
   EDIT_ICON_SIZE,
   PREVIEW_WIDTH,
   styles,
@@ -24,9 +25,15 @@ import {
   getLayoutCaption,
   saveMessages,
 } from '@/pages/grid/grid-contents';
-import { DownloadIcon, EditIcon, ShareIcon } from '@/shared/assets/icons';
+import {
+  CheckIcon,
+  DownloadIcon,
+  EditIcon,
+  ShareIcon,
+} from '@/shared/assets/icons';
 import { Button } from '@/shared/components/button/button';
 import { Chip } from '@/shared/components/chip/chip';
+import { IconButton } from '@/shared/components/icon-button/icon-button';
 import { Toast } from '@/shared/components/toast/toast';
 import { useToast } from '@/shared/components/toast/use-toast';
 import { TopAppBar } from '@/shared/components/top-app-bar/top-app-bar';
@@ -34,16 +41,14 @@ import { color, gridImage, limits } from '@/shared/styles/tokens';
 import { toDateKey } from '@/shared/utils/date';
 
 export const Grid = () => {
-  const dateKey = toDateKey(new Date());
+  const router = useRouter();
+  const { date } = useLocalSearchParams<{ date?: string }>();
+  const dateKey = date ?? toDateKey(new Date());
 
   const { point } = useTodayColor(dateKey);
   const { photos, grid, updateGrid } = useRecord(dateKey);
 
-  const settings: GridSettings = grid ?? {
-    layout: recommendLayout(photos.length),
-    border: 'daily',
-    dayLine: '',
-  };
+  const settings = getGridSettings(grid, photos.length);
 
   const { captureTarget, save, share } = useGridExport();
   const toast = useToast();
@@ -62,7 +67,17 @@ export const Grid = () => {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
-      <TopAppBar title={contents.title} type="back" />
+      <TopAppBar
+        title={contents.title}
+        type="back"
+        action={
+          <IconButton
+            icon={CheckIcon}
+            accessibilityLabel={contents.done}
+            onPress={router.back}
+          />
+        }
+      />
 
       <ScrollView
         contentContainerStyle={styles.content}
@@ -152,15 +167,12 @@ export const Grid = () => {
         />
       </View>
 
-      <View ref={captureTarget} collapsable={false} style={styles.capture}>
-        <GridPreview
-          photos={photoUris}
-          layout={settings.layout}
-          border={settings.border}
-          point={point}
-          width={CAPTURE_WIDTH}
-        />
-      </View>
+      <GridCapture
+        ref={captureTarget}
+        photos={photoUris}
+        settings={settings}
+        point={point}
+      />
 
       {toast.message && (
         <Toast
