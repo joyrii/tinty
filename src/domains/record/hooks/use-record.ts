@@ -42,5 +42,14 @@ export const useRecord = (dateKey: string) => {
     });
   };
 
-  return { photos: record.photos, addPhotos, removePhoto };
+  const updateMemo = (uri: string, memo: string) => {
+    update({
+      ...record,
+      photos: record.photos.map((photo) =>
+        photo.uri === uri ? { ...photo, memo } : photo,
+      ),
+    });
+  };
+
+  return { photos: record.photos, addPhotos, removePhoto, updateMemo };
 };

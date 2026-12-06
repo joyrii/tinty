@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { PhotoMemoSheet } from '@/domains/record/components/photo-memo-sheet/photo-memo-sheet';
 import { useRecord } from '@/domains/record/hooks/use-record';
 import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
 import {
@@ -24,12 +26,20 @@ export const Record = () => {
   const dateKey = toDateKey(today);
 
   const { point } = useTodayColor(dateKey);
-  const { photos, addPhotos, removePhoto } = useRecord(dateKey);
+  const { photos, addPhotos, removePhoto, updateMemo } = useRecord(dateKey);
+  const [memoUri, setMemoUri] = useState<string>();
 
   const { width } = useWindowDimensions();
   const tileSize = getTileSize(width);
   const band = getBandStyles(point);
   const hasPhotos = photos.length > 0;
+  const memoIndex = photos.findIndex((photo) => photo.uri === memoUri);
+  const memoPhoto = photos[memoIndex];
+
+  const handleSaveMemo = (memo: string) => {
+    if (memoUri) updateMemo(memoUri, memo);
+    setMemoUri(undefined);
+  };
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
@@ -58,7 +68,7 @@ export const Record = () => {
               order={index + 1}
               hasMemo={photo.memo.length > 0}
               size={tileSize}
-              onPress={() => {}}
+              onPress={() => setMemoUri(photo.uri)}
               onRemove={() => removePhoto(photo.uri)}
             />
           ))}
@@ -94,6 +104,20 @@ export const Record = () => {
           style={styles.button}
         />
       </View>
+
+      {memoPhoto && (
+        <PhotoMemoSheet
+          key={memoPhoto.uri}
+          visible
+          uri={memoPhoto.uri}
+          memo={memoPhoto.memo}
+          order={memoIndex + 1}
+          total={photos.length}
+          point={point}
+          onSave={handleSaveMemo}
+          onClose={() => setMemoUri(undefined)}
+        />
+      )}
     </SafeAreaView>
   );
 };
