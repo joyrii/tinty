@@ -33,7 +33,10 @@ export const Archive = () => {
   } = useArchiveMonth();
 
   const getDayPress = (day: ArchiveDay) => {
-    if (!day.color) return undefined;
+    if (day.dateKey > todayKey) return undefined;
+    if (day.dateKey === todayKey && !day.color) {
+      return () => router.navigate('/today');
+    }
     return () =>
       router.push({ pathname: '/day/[date]', params: { date: day.dateKey } });
   };

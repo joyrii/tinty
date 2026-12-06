@@ -4,7 +4,7 @@ import { color, space, text } from '@/shared/styles/tokens';
 
 export type TopAppBarType = 'large' | 'back' | 'close';
 
-const BAR_HEIGHT = 56;
+export const BAR_HEIGHT = 56;
 const SIDE_WIDTH = 44;
 
 export const styles = StyleSheet.create({

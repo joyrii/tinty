@@ -9,6 +9,7 @@ import {
   DayActions,
 } from '@/domains/archive/components/day-actions/day-actions';
 import { DayMemoSheet } from '@/domains/archive/components/day-memo-sheet/day-memo-sheet';
+import { EmptyDay } from '@/domains/archive/components/empty-day/empty-day';
 import { RemainingPhotosSheet } from '@/domains/archive/components/remaining-photos-sheet/remaining-photos-sheet';
 import { GridCapture } from '@/domains/grid/components/grid-capture/grid-capture';
 import { GridPreview } from '@/domains/grid/components/grid-preview/grid-preview';
@@ -16,7 +17,7 @@ import { useGridExport } from '@/domains/grid/hooks/use-grid-export';
 import { getCellCount } from '@/domains/grid/utils/grid-layout';
 import { getGridSettings } from '@/domains/grid/utils/grid-settings';
 import { useRecord } from '@/domains/record/hooks/use-record';
-import { useTodayColor } from '@/domains/today-color/hooks/use-today-color';
+import { useDayColor } from '@/domains/today-color/hooks/use-day-color';
 import {
   getActionsPosition,
   getScreenStyles,
@@ -48,7 +49,7 @@ export const DayDetail = () => {
   const { width } = useWindowDimensions();
   const { top, bottom } = useSafeAreaInsets();
 
-  const { point } = useTodayColor(date);
+  const { hex, point, keep } = useDayColor(date);
   const { photos, grid, clear } = useRecord(date);
   const { captureTarget, share } = useGridExport();
 
@@ -75,6 +76,19 @@ export const DayDetail = () => {
     setDeleteVisible(false);
     router.back();
   };
+
+  const recordDay = () => {
+    keep();
+    openRecord();
+  };
+
+  const title = formatFullDate(fromDateKey(date));
+
+  if (photos.length === 0) {
+    return (
+      <EmptyDay title={title} hex={hex} point={point} onRecord={recordDay} />
+    );
+  }
 
   const actions: DayAction[] = [
     {
@@ -124,7 +138,7 @@ export const DayDetail = () => {
             style={[styles.top, getTopPosition(top)]}
           >
             <TopAppBar
-              title={formatFullDate(fromDateKey(date))}
+              title={title}
               type="back"
               action={
                 <IconButton
