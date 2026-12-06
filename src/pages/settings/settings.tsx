@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/domains/settings/hooks/use-settings';
 import { formatTime } from '@/domains/settings/utils/settings-storage';
+import { useTodayPoint } from '@/domains/today-color/hooks/use-today-point';
 import { styles } from '@/pages/settings/settings.styles';
 import { contents } from '@/pages/settings/settings-contents';
 import {
@@ -24,6 +25,7 @@ const APP_VERSION = Constants.expoConfig?.version ?? '';
 export const Settings = () => {
   const { settings, update } = useSettings();
   const toast = useToast();
+  const point = useTodayPoint();
 
   const showComingSoon = () => toast.show(contents.comingSoon);
 
@@ -38,6 +40,7 @@ export const Settings = () => {
           icon={BellIcon}
           trailing="switch"
           checked={settings.notification}
+          point={point}
           onPress={() => update({ notification: !settings.notification })}
         />
         <ListItem
