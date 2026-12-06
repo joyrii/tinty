@@ -7,7 +7,7 @@ import {
 } from '@/domains/today-color/utils/today-color-storage';
 import { brandPoint, makePoint, randomDailyHex } from '@/shared/styles/tokens';
 
-const getPoint = (todayColor: TodayColor | undefined) => {
+export const getPoint = (todayColor: TodayColor | undefined) => {
   if (!todayColor?.confirmed) return brandPoint;
   return makePoint(todayColor.hex);
 };

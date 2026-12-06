@@ -22,3 +22,9 @@ export const addDays = (date: Date, days: number) => {
   next.setDate(date.getDate() + days);
   return next;
 };
+
+export const getMonthStart = (date: Date, offset = 0) =>
+  new Date(date.getFullYear(), date.getMonth() + offset, 1);
+
+export const formatYearMonth = (date: Date) =>
+  date.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long' });
