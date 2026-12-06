@@ -4,7 +4,7 @@ import { color, Point, space, text } from '@/shared/styles/tokens';
 
 export const styles = StyleSheet.create({
   container: {
-    gap: space.md,
+    gap: space.lg,
   },
 
   title: {

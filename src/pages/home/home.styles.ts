@@ -9,13 +9,14 @@ export const styles = StyleSheet.create({
   },
 
   content: {
-    gap: space['2xl'],
+    gap: space['4xl'],
+    paddingTop: space.xs,
     paddingHorizontal: space.xl,
     paddingBottom: space['3xl'],
   },
 
   today: {
-    gap: space.sm,
+    gap: space.md,
   },
 
   date: {
