@@ -6,6 +6,8 @@ export const contents = {
   notificationDenied: '알림 권한이 꺼져 있어요. 폰 설정에서 켜 주세요.',
   recordGroup: '기록',
   export: '기록 내보내기 (zip)',
+  exportEmpty: '아직 내보낼 기록이 없어요.',
+  exportFailed: '내보내지 못했어요. 다시 시도해 주세요.',
   storage: '사진 저장 공간',
   storageNote:
     "기록은 이 폰에만 저장돼요. 앱을 지우면 기록도 사라지니, 폰을 바꾸기 전에 '기록 내보내기'로 백업해 주세요.",

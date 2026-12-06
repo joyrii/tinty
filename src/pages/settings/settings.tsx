@@ -3,6 +3,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useSettings } from '@/domains/settings/hooks/use-settings';
+import { shareBackup } from '@/domains/settings/utils/record-backup';
 import { formatTime } from '@/domains/settings/utils/settings-storage';
 import { openTimePicker } from '@/domains/settings/utils/time-picker';
 import { useTodayPoint } from '@/domains/today-color/hooks/use-today-point';
@@ -35,6 +36,14 @@ export const Settings = () => {
     if (!(await toggleNotification())) toast.show(contents.notificationDenied);
   };
 
+  const handleExport = async () => {
+    try {
+      if ((await shareBackup()) === 'empty') toast.show(contents.exportEmpty);
+    } catch {
+      toast.show(contents.exportFailed);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <TopAppBar title={contents.title} />
@@ -61,7 +70,7 @@ export const Settings = () => {
         <ListItem
           title={contents.export}
           icon={DownloadIcon}
-          onPress={showComingSoon}
+          onPress={handleExport}
         />
         <ListItem
           title={contents.storage}
