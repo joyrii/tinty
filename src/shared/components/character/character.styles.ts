@@ -1,3 +1,5 @@
+import { StyleSheet } from 'react-native';
+
 import { color, contrast, makePoint } from '@/shared/styles/tokens';
 
 export type CharacterMood = 'basic' | 'rest';
@@ -24,3 +26,9 @@ export const fillOpacity = {
   basic: 1,
   rest: 0.55,
 };
+
+export const styles = StyleSheet.create({
+  wrapper: {
+    transformOrigin: 'bottom',
+  },
+});
