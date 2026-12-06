@@ -28,3 +28,8 @@ export const getMonthStart = (date: Date, offset = 0) =>
 
 export const formatYearMonth = (date: Date) =>
   date.toLocaleDateString('ko-KR', { year: 'numeric', month: 'long' });
+
+export const fromDateKey = (dateKey: string) => {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  return new Date(year, month - 1, day);
+};
