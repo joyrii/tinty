@@ -24,6 +24,14 @@
       "expo-sqlite",
       "expo-sharing",
       [
+        "expo-image-picker",
+        {
+          "cameraPermission": "오늘의 색을 사진으로 담으려면 카메라가 필요해요.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-media-library",
         {
           "photosPermission": false,

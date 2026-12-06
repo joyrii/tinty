@@ -5,6 +5,8 @@ import {
   deletePhoto,
   keepPhoto,
   pickPhotos,
+  requestCamera,
+  takePhoto,
 } from '@/domains/record/utils/photo-files';
 import {
   type DayRecord,
@@ -12,6 +14,8 @@ import {
   loadRecord,
   saveRecord,
 } from '@/domains/record/utils/record-storage';
+
+export type CameraResult = 'done' | 'denied';
 
 export const useRecord = (dateKey: string) => {
   const [record, setRecord] = useState(() => loadRecord(dateKey));
@@ -27,12 +31,22 @@ export const useRecord = (dateKey: string) => {
     setRecord(next);
   };
 
-  const addPhotos = async () => {
-    const uris = await pickPhotos();
+  const keepPhotos = (uris: string[]) => {
     if (uris.length === 0) return;
 
     const added = uris.map((uri) => ({ uri: keepPhoto(uri), memo: '' }));
     update({ ...record, photos: [...record.photos, ...added] });
+  };
+
+  const addFromLibrary = async () => {
+    keepPhotos(await pickPhotos());
+  };
+
+  const addFromCamera = async (): Promise<CameraResult> => {
+    if (!(await requestCamera())) return 'denied';
+
+    keepPhotos(await takePhoto());
+    return 'done';
   };
 
   const removePhoto = (uri: string) => {
@@ -64,7 +78,8 @@ export const useRecord = (dateKey: string) => {
   return {
     photos: record.photos,
     grid: record.grid,
-    addPhotos,
+    addFromLibrary,
+    addFromCamera,
     removePhoto,
     updateMemo,
     updateGrid,
