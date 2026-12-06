@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ArchiveEmpty } from '@/domains/archive/components/archive-empty/archive-empty';
 import { Day } from '@/domains/archive/components/day/day';
 import { RecapEntry } from '@/domains/archive/components/recap-entry/recap-entry';
 import {
@@ -35,6 +36,8 @@ export const Archive = () => {
     goPrev,
     goNext,
   } = useArchiveMonth();
+
+  const isEmptyStart = colors.length === 0 && !canGoPrev;
 
   const getDayPress = (day: ArchiveDay) => {
     if (day.dateKey > todayKey) return undefined;
@@ -105,6 +108,15 @@ export const Archive = () => {
             </View>
           ))}
         </View>
+
+        {isEmptyStart && (
+          <View style={styles.empty}>
+            <ArchiveEmpty
+              point={point}
+              onPress={() => router.navigate('/today')}
+            />
+          </View>
+        )}
 
         {colors.length > 0 && (
           <View style={styles.recap}>
