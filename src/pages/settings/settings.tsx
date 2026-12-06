@@ -2,13 +2,14 @@ import Constants from 'expo-constants';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { usePhotoUsage } from '@/domains/settings/hooks/use-photo-usage';
 import { useSettings } from '@/domains/settings/hooks/use-settings';
 import { shareBackup } from '@/domains/settings/utils/record-backup';
 import { formatTime } from '@/domains/settings/utils/settings-storage';
 import { openTimePicker } from '@/domains/settings/utils/time-picker';
 import { useTodayPoint } from '@/domains/today-color/hooks/use-today-point';
 import { styles } from '@/pages/settings/settings.styles';
-import { contents } from '@/pages/settings/settings-contents';
+import { contents, formatPhotoUsage } from '@/pages/settings/settings-contents';
 import {
   ArchiveIcon,
   BellIcon,
@@ -29,6 +30,7 @@ export const Settings = () => {
     useSettings();
   const toast = useToast();
   const point = useTodayPoint();
+  const usage = usePhotoUsage();
 
   const showComingSoon = () => toast.show(contents.comingSoon);
 
@@ -75,7 +77,8 @@ export const Settings = () => {
         <ListItem
           title={contents.storage}
           icon={ArchiveIcon}
-          onPress={showComingSoon}
+          trailing="value"
+          value={formatPhotoUsage(usage.count, usage.bytes)}
         />
         <Text style={styles.note}>{contents.storageNote}</Text>
 
