@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 import {
   deletePhoto,
   keepPhoto,
+  type PickedPhoto,
   pickPhotos,
   requestCamera,
   takePhoto,
@@ -31,21 +32,22 @@ export const useRecord = (dateKey: string) => {
     setRecord(next);
   };
 
-  const keepPhotos = (uris: string[]) => {
-    if (uris.length === 0) return;
+  const keepPhotos = async (picked: PickedPhoto[]) => {
+    if (picked.length === 0) return;
 
-    const added = uris.map((uri) => ({ uri: keepPhoto(uri), memo: '' }));
+    const uris = await Promise.all(picked.map(keepPhoto));
+    const added = uris.map((uri) => ({ uri, memo: '' }));
     update({ ...record, photos: [...record.photos, ...added] });
   };
 
   const addFromLibrary = async () => {
-    keepPhotos(await pickPhotos());
+    await keepPhotos(await pickPhotos());
   };
 
   const addFromCamera = async (): Promise<CameraResult> => {
     if (!(await requestCamera())) return 'denied';
 
-    keepPhotos(await takePhoto());
+    await keepPhotos(await takePhoto());
     return 'done';
   };
 
