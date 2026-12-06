@@ -17,7 +17,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FAFAF7"
+          "backgroundColor": "#3E4A63"
         }
       ],
       "expo-font",
