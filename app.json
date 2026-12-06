@@ -38,7 +38,9 @@
           "savePhotosPermission": "그리드 이미지를 사진첩에 저장할게요.",
           "granularPermissions": ["photo"]
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,
