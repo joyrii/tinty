@@ -20,11 +20,7 @@ import {
   PREVIEW_WIDTH,
   styles,
 } from '@/pages/grid/grid.styles';
-import {
-  contents,
-  getLayoutCaption,
-  saveMessages,
-} from '@/pages/grid/grid-contents';
+import { contents, saveMessages } from '@/pages/grid/grid-contents';
 import {
   CheckIcon,
   DownloadIcon,
@@ -115,9 +111,6 @@ export const Grid = () => {
         <View style={styles.section}>
           <View style={styles.sectionHead}>
             <Text style={styles.sectionTitle}>{contents.layout}</Text>
-            <Text style={styles.caption}>
-              {getLayoutCaption(photos.length)}
-            </Text>
           </View>
           <View style={styles.layouts} accessibilityRole="radiogroup">
             {gridImage.layouts.map((layout) => (
