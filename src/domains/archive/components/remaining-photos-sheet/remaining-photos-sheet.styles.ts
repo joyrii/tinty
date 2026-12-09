@@ -39,12 +39,6 @@ export const styles = StyleSheet.create({
     backgroundColor: color.bg.sunken,
   },
 
-  note: {
-    ...text.labelSm,
-    color: color.text.tertiary,
-    paddingHorizontal: space['2xl'],
-  },
-
   button: {
     alignSelf: 'stretch',
     marginHorizontal: space['2xl'],

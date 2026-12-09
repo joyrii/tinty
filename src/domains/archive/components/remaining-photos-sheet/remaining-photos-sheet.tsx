@@ -43,8 +43,6 @@ export const RemainingPhotosSheet = ({
         ))}
       </ScrollView>
 
-      <Text style={styles.note}>{contents.note}</Text>
-
       <Button
         label={contents.remake}
         variant="secondary"
