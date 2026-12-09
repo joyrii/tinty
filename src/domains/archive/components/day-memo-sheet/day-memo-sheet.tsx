@@ -5,10 +5,7 @@ import {
   getDayLineStyles,
   styles,
 } from '@/domains/archive/components/day-memo-sheet/day-memo-sheet.styles';
-import {
-  contents,
-  getHiddenCaption,
-} from '@/domains/archive/components/day-memo-sheet/day-memo-sheet-contents';
+import { contents } from '@/domains/archive/components/day-memo-sheet/day-memo-sheet-contents';
 import { type RecordPhoto } from '@/domains/record/utils/record-storage';
 import { BottomSheet } from '@/shared/components/bottom-sheet/bottom-sheet';
 import { Button } from '@/shared/components/button/button';
@@ -65,9 +62,6 @@ export const DayMemoSheet = ({
         )}
 
         {empty && <Text style={styles.caption}>{contents.empty}</Text>}
-        {!empty && hiddenCount > 0 && (
-          <Text style={styles.caption}>{getHiddenCaption(hiddenCount)}</Text>
-        )}
 
         <Button
           label={contents.edit}
