@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Pressable, View } from 'react-native';
+import { Modal, Pressable, View } from 'react-native';
 import {
   GestureDetector,
   GestureHandlerRootView,
@@ -38,7 +38,7 @@ export const BottomSheet = ({
       onRequestClose={close}
     >
       <GestureHandlerRootView style={styles.root}>
-        <KeyboardAvoidingView style={styles.overlay} behavior="padding">
+        <View style={styles.overlay}>
           <Pressable
             style={styles.backdrop}
             onPress={close}
@@ -56,7 +56,7 @@ export const BottomSheet = ({
             </GestureDetector>
             {children}
           </Animated.View>
-        </KeyboardAvoidingView>
+        </View>
       </GestureHandlerRootView>
     </Modal>
   );
